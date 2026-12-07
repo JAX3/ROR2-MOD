@@ -87,7 +87,7 @@ namespace MyRoR2Mod.Items
             ItemDef.pickupToken = "CORRUPTIONSHARD_PICKUP";
             ItemDef.descriptionToken = "CORRUPTIONSHARD_DESC";
             ItemDef.loreToken = "CORRUPTIONSHARD_LORE";
-            ItemDef._itemTierDef = Addressables.LoadAssetAsync<ItemTierDef>("RoR2/Base/Common/Tier2Def.asset").WaitForCompletion();
+            SetGreenTier(ItemDef);
             ItemDef.tags = new[] { ItemTag.Damage };
             ItemDef.canRemove = true;
             ItemDef.hidden = false;
@@ -99,6 +99,24 @@ namespace MyRoR2Mod.Items
 #pragma warning restore CS0618
 
             ItemAPI.Add(new CustomItem(ItemDef, new ItemDisplayRuleDict(null)));
+        }
+
+        /// <summary>
+        /// Green (uncommon, Tier 2). The tier enum is always set, so the item stays green even if the
+        /// vanilla tier asset ever moves; the asset is attached too when it can be found.
+        /// </summary>
+        private static void SetGreenTier(ItemDef itemDef)
+        {
+            itemDef.tier = ItemTier.Tier2;
+            try
+            {
+                var tierDef = Addressables.LoadAssetAsync<ItemTierDef>("RoR2/Base/Common/Tier2Def.asset").WaitForCompletion();
+                if (tierDef != null) itemDef._itemTierDef = tierDef;
+            }
+            catch (System.Exception e)
+            {
+                Log.Warning($"Could not load Tier2Def, falling back to ItemTier.Tier2: {e.Message}");
+            }
         }
 
         private static void AddLanguage()

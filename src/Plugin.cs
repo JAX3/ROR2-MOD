@@ -17,7 +17,7 @@ namespace MyRoR2Mod
     public class Plugin : BaseUnityPlugin
     {
         // Keep these in sync with thunderstore/manifest.json
-        public const string PluginAuthor = "YourName";
+        public const string PluginAuthor = "JAX3";
         public const string PluginName = "MyRoR2Mod";
         public const string PluginVersion = "0.1.0";
         public const string PluginGUID = PluginAuthor + "." + PluginName;

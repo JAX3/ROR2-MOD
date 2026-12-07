@@ -2,13 +2,13 @@
 
 ## Items
 
-### Shard of Corruption (Uncommon)
+### Shard of Corruption (Uncommon / green)
 
 - **10%** (+10% per stack) chance on hit to inflict **Corruption**.
 - Corruption deals **125% TOTAL damage** over **3 seconds** (scales with the hit that applied it, and stacks).
 - Every Corruption tick also hits enemies within **8m** (+2m per stack) of the corrupted enemy.
 
-All numbers can be changed in `BepInEx/config/YourName.MyRoR2Mod.cfg`.
+All numbers can be changed in `BepInEx/config/JAX3.MyRoR2Mod.cfg` (created the first time you launch the game with the mod).
 
 ## Changelog
 
