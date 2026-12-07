@@ -2,7 +2,7 @@ using System.IO;
 using System.Reflection;
 using UnityEngine;
 
-namespace MyRoR2Mod
+namespace ShardOfCorruption
 {
     /// <summary>
     /// Loads images embedded in the DLL (files in src/Assets are compiled in as resources),
@@ -10,7 +10,7 @@ namespace MyRoR2Mod
     /// </summary>
     internal static class Assets
     {
-        private const string ResourcePrefix = "MyRoR2Mod.Assets.";
+        private const string ResourcePrefix = "ShardOfCorruption.Assets.";
 
         public static Sprite LoadSprite(string fileName)
         {

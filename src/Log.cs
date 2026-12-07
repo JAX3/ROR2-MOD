@@ -1,6 +1,6 @@
 using BepInEx.Logging;
 
-namespace MyRoR2Mod
+namespace ShardOfCorruption
 {
     internal static class Log
     {

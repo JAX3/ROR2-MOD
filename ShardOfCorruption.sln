@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyRoR2Mod", "src\MyRoR2Mod.csproj", "{6F1C2B9E-3D4A-4E8B-9C21-7A5D0E3F1B42}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ShardOfCorruption", "src\ShardOfCorruption.csproj", "{6F1C2B9E-3D4A-4E8B-9C21-7A5D0E3F1B42}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

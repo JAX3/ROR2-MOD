@@ -1,7 +1,7 @@
 # Builds Release and zips a Thunderstore-ready package into dist\
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-dotnet build "$root\MyRoR2Mod.sln" -c Release
+dotnet build "$root\ShardOfCorruption.sln" -c Release
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 
 $manifest = Get-Content "$root\thunderstore\manifest.json" | ConvertFrom-Json
@@ -12,7 +12,7 @@ New-Item -ItemType Directory -Force "$stage\plugins" | Out-Null
 Copy-Item "$root\thunderstore\manifest.json", "$root\thunderstore\README.md" $stage
 if (Test-Path "$root\thunderstore\icon.png") { Copy-Item "$root\thunderstore\icon.png" $stage }
 else { Write-Warning "thunderstore\icon.png missing (Thunderstore requires a 256x256 PNG)" }
-Copy-Item "$root\src\bin\Release\MyRoR2Mod.dll" "$stage\plugins"
+Copy-Item "$root\src\bin\Release\ShardOfCorruption.dll" "$stage\plugins"
 
 $zip = Join-Path $root "dist\$($manifest.name)-$($manifest.version_number).zip"
 Remove-Item $zip -ErrorAction SilentlyContinue

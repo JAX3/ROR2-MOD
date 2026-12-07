@@ -1,13 +1,13 @@
 ﻿using BepInEx;
 using BepInEx.Configuration;
-using MyRoR2Mod.Items;
+using ShardOfCorruption.Items;
 using R2API;
 using R2API.ContentManagement;
 using RoR2;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace MyRoR2Mod
+namespace ShardOfCorruption
 {
     [BepInDependency(ItemAPI.PluginGUID)]
     [BepInDependency(LanguageAPI.PluginGUID)]
@@ -18,7 +18,7 @@ namespace MyRoR2Mod
     {
         // Keep these in sync with thunderstore/manifest.json
         public const string PluginAuthor = "JAX3";
-        public const string PluginName = "MyRoR2Mod";
+        public const string PluginName = "ShardOfCorruption";
         public const string PluginVersion = "0.1.0";
         public const string PluginGUID = PluginAuthor + "." + PluginName;
 

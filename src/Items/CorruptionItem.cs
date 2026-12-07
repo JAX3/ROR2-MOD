@@ -5,7 +5,7 @@ using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace MyRoR2Mod.Items
+namespace ShardOfCorruption.Items
 {
     /// <summary>
     /// Shard of Corruption (uncommon item).

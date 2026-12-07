@@ -1,4 +1,4 @@
-# MyRoR2Mod
+# Shard of Corruption
 
 ## Items
 
@@ -8,7 +8,7 @@
 - Corruption deals **125% TOTAL damage** over **3 seconds** (scales with the hit that applied it, and stacks).
 - Every Corruption tick also hits enemies within **8m** (+2m per stack) of the corrupted enemy.
 
-All numbers can be changed in `BepInEx/config/JAX3.MyRoR2Mod.cfg` (created the first time you launch the game with the mod).
+All numbers can be changed in `BepInEx/config/JAX3.ShardOfCorruption.cfg` (created the first time you launch the game with the mod).
 
 ## Changelog
 

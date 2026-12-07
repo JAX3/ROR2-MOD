@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
-    <AssemblyName>MyRoR2Mod</AssemblyName>
-    <RootNamespace>MyRoR2Mod</RootNamespace>
+    <AssemblyName>ShardOfCorruption</AssemblyName>
+    <RootNamespace>ShardOfCorruption</RootNamespace>
     <Nullable>disable</Nullable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <DebugType>portable</DebugType>
@@ -36,7 +36,7 @@
 
   <!-- Icons and other images, compiled into the DLL. Source art lives in /art as SVG. -->
   <ItemGroup>
-    <EmbeddedResource Include="Assets\*.png" LogicalName="MyRoR2Mod.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\*.png" LogicalName="ShardOfCorruption.Assets.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- Auto-deploy to a mod manager profile when PluginDeployPath is set -->
