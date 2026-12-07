@@ -1,0 +1,11 @@
+{
+  "name": "MyRoR2Mod",
+  "version_number": "0.1.0",
+  "website_url": "",
+  "description": "A short description of what the mod does (max 250 characters).",
+  "dependencies": [
+    "bbepis-BepInExPack-5.4.2117",
+    "RiskofThunder-R2API_Items-1.0.8",
+    "RiskofThunder-R2API_Language-1.1.0"
+  ]
+}

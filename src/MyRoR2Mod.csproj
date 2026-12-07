@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>MyRoR2Mod</AssemblyName>
+    <RootNamespace>MyRoR2Mod</RootNamespace>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>portable</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- Optional: set to your r2modman profile's BepInEx\plugins folder to auto-copy the DLL after every build.
+         e.g. C:\Users\you\AppData\Roaming\r2modmanPlus-local\RiskOfRain2\profiles\Dev\BepInEx\plugins -->
+    <PluginDeployPath></PluginDeployPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.0.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="BepInEx.Core" Version="5.4.*" />
+
+    <!-- Game + Unity reference assemblies (compile-time only, never shipped) -->
+    <PackageReference Include="RiskOfRain2.GameLibs" Version="1.4.*-*" />
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.33" IncludeAssets="compile" />
+    <PackageReference Include="MMHOOK.RoR2" Version="*" NoWarn="NU1701" />
+
+    <!-- R2API submodules: add only the ones you use, and list each as a Thunderstore dependency -->
+    <PackageReference Include="R2API.Items" Version="1.*" />
+    <PackageReference Include="R2API.Language" Version="1.*" />
+  </ItemGroup>
+
+  <!-- Auto-deploy to a mod manager profile when PluginDeployPath is set -->
+  <Target Name="DeployToProfile" AfterTargets="Build" Condition="'$(PluginDeployPath)' != ''">
+    <MakeDir Directories="$(PluginDeployPath)\$(AssemblyName)" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(PluginDeployPath)\$(AssemblyName)" />
+  </Target>
+
+</Project>
