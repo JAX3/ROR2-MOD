@@ -34,6 +34,11 @@
     <PackageReference Include="R2API.ContentManagement" Version="1.*" />
   </ItemGroup>
 
+  <!-- Icons and other images, compiled into the DLL. Source art lives in /art as SVG. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\*.png" LogicalName="MyRoR2Mod.Assets.%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <!-- Auto-deploy to a mod manager profile when PluginDeployPath is set -->
   <Target Name="DeployToProfile" AfterTargets="Build" Condition="'$(PluginDeployPath)' != ''">
     <MakeDir Directories="$(PluginDeployPath)\$(AssemblyName)" />

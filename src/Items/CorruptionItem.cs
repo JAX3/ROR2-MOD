@@ -41,8 +41,6 @@ namespace MyRoR2Mod.Items
             AddLanguage();
 
             GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
-            // Vanilla content (for the buff icon) is only available once the game has finished loading
-            RoR2Application.onLoad += () => CorruptionBuff.iconSprite = RoR2Content.Buffs.Bleeding.iconSprite;
         }
 
         private static void BindConfig(ConfigFile config)
@@ -65,6 +63,7 @@ namespace MyRoR2Mod.Items
             CorruptionBuff.canStack = true;
             CorruptionBuff.isDebuff = true;
             CorruptionBuff.isHidden = false;
+            CorruptionBuff.iconSprite = Assets.LoadSprite("buff-icon.png"); // white glyph, tinted by buffColor
             ContentAddition.AddBuffDef(CorruptionBuff);
         }
 
@@ -93,9 +92,9 @@ namespace MyRoR2Mod.Items
             ItemDef.canRemove = true;
             ItemDef.hidden = false;
 
-            // Placeholder art (the vanilla "?" icon and model). Replace with your own assets later.
+            // Icon: our own art (art/item-icon.svg). Model: still the vanilla "?" placeholder.
 #pragma warning disable CS0618 // direct sprite/prefab fields are deprecated but still supported for mods
-            ItemDef.pickupIconSprite = Addressables.LoadAssetAsync<Sprite>("RoR2/Base/Common/MiscIcons/texMysteryIcon.png").WaitForCompletion();
+            ItemDef.pickupIconSprite = Assets.LoadSprite("item-icon.png");
             ItemDef.pickupModelPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mystery/PickupMystery.prefab").WaitForCompletion();
 #pragma warning restore CS0618
 
