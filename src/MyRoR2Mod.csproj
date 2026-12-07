@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
@@ -23,13 +23,15 @@
     <PackageReference Include="BepInEx.Core" Version="5.4.*" />
 
     <!-- Game + Unity reference assemblies (compile-time only, never shipped) -->
-    <PackageReference Include="RiskOfRain2.GameLibs" Version="1.4.*-*" />
+    <PackageReference Include="RiskOfRain2.GameLibs" Version="1.*-*" />
     <PackageReference Include="UnityEngine.Modules" Version="2021.3.33" IncludeAssets="compile" />
     <PackageReference Include="MMHOOK.RoR2" Version="*" NoWarn="NU1701" />
 
     <!-- R2API submodules: add only the ones you use, and list each as a Thunderstore dependency -->
     <PackageReference Include="R2API.Items" Version="1.*" />
     <PackageReference Include="R2API.Language" Version="1.*" />
+    <PackageReference Include="R2API.Dot" Version="1.*" />
+    <PackageReference Include="R2API.ContentManagement" Version="1.*" />
   </ItemGroup>
 
   <!-- Auto-deploy to a mod manager profile when PluginDeployPath is set -->

@@ -1,13 +1,18 @@
 ﻿using BepInEx;
 using BepInEx.Configuration;
+using MyRoR2Mod.Items;
 using R2API;
+using R2API.ContentManagement;
 using RoR2;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace MyRoR2Mod
 {
     [BepInDependency(ItemAPI.PluginGUID)]
     [BepInDependency(LanguageAPI.PluginGUID)]
+    [BepInDependency(DotAPI.PluginGUID)]
+    [BepInDependency(R2APIContentManager.PluginGUID)]
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
     public class Plugin : BaseUnityPlugin
     {
@@ -28,14 +33,16 @@ namespace MyRoR2Mod
 
             // Example event subscription: runs whenever any character dies.
             // For deeper changes, use MMHOOK hooks, e.g. On.RoR2.CharacterBody.RecalculateStats += ...
-            GlobalEventManager.onCharacterDeathGlobal += OnCharacterDeath;
+            GlobalEventManager.onDeathProcServer += OnCharacterDeath;
+
+            CorruptionItem.Init(Config);
 
             Log.Info($"{PluginName} {PluginVersion} loaded.");
         }
 
         private void OnDestroy()
         {
-            GlobalEventManager.onCharacterDeathGlobal -= OnCharacterDeath;
+            GlobalEventManager.onDeathProcServer -= OnCharacterDeath;
         }
 
         private static void OnCharacterDeath(DamageReport report)
@@ -46,20 +53,31 @@ namespace MyRoR2Mod
             Log.Info($"Player killed {report.victimBody?.GetDisplayName() ?? "something"}");
         }
 
-        // Debug helper: press F2 in a run to spawn a random tier-1 item in front of you.
+        // Debug helpers (host only): F2 drops a random white item, F3 drops a Shard of Corruption.
         private void Update()
         {
-            if (!Input.GetKeyDown(KeyCode.F2)) return;
+            if (Input.GetKeyDown(KeyCode.F2) && Run.instance != null && Run.instance.availableTier1DropList.Count > 0)
+            {
+                var list = Run.instance.availableTier1DropList;
+                DropInFrontOfPlayer(list[Random.Range(0, list.Count)]);
+            }
+            else if (Input.GetKeyDown(KeyCode.F3))
+            {
+                DropInFrontOfPlayer(PickupCatalog.FindPickupIndex(CorruptionItem.ItemDef.itemIndex));
+            }
+        }
+
+        private static void DropInFrontOfPlayer(PickupIndex pickupIndex)
+        {
+            if (Run.instance == null || !NetworkServer.active) return;
             var body = PlayerCharacterMasterController.instances.Count > 0
                 ? PlayerCharacterMasterController.instances[0].master.GetBody()
                 : null;
-            if (body == null || Run.instance == null) return;
+            if (body == null) return;
 
-            var drop = Run.instance.availableTier1DropList[
-                Random.Range(0, Run.instance.availableTier1DropList.Count)];
             var info = new GenericPickupController.CreatePickupInfo
             {
-                pickup = new UniquePickup(drop),
+                pickup = new UniquePickup(pickupIndex),
                 position = body.transform.position,
                 rotation = Quaternion.identity,
             };
