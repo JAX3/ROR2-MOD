@@ -26,6 +26,9 @@ namespace ShardOfCorruption.Items
         private static ConfigEntry<float> TickInterval;
         private static ConfigEntry<float> SpreadRadius;
         private static ConfigEntry<float> SpreadRadiusPerStack;
+        private static ConfigEntry<float> PullSpeed;
+        private static ConfigEntry<float> BossPullMultiplier;
+        private static ConfigEntry<float> PullMinDistance;
 
         // Corruption purple, used for the buff icon tint
         private static readonly Color CorruptionColor = new Color(0.55f, 0.15f, 0.85f);
@@ -53,6 +56,9 @@ namespace ShardOfCorruption.Items
             TickInterval = config.Bind(section, "TickInterval", 0.5f, "Seconds between Corruption damage ticks.");
             SpreadRadius = config.Bind(section, "SpreadRadius", 8f, "Radius in metres that each Corruption tick spreads to.");
             SpreadRadiusPerStack = config.Bind(section, "SpreadRadiusPerStack", 2f, "Extra spread radius per additional stack.");
+            PullSpeed = config.Bind(section, "PullSpeed", 3f, "Speed (m/s) added each Corruption tick, dragging nearby enemies toward the corrupted enemy. 0 turns the pull off.");
+            BossPullMultiplier = config.Bind(section, "BossPullMultiplier", 0.25f, "Pull strength multiplier for bosses and champions.");
+            PullMinDistance = config.Bind(section, "PullMinDistance", 2.5f, "Enemies closer than this (metres) to the corrupted enemy are not pulled further.");
         }
 
         private static void CreateBuff()
@@ -92,10 +98,10 @@ namespace ShardOfCorruption.Items
             ItemDef.canRemove = true;
             ItemDef.hidden = false;
 
-            // Icon: our own art (art/item-icon.svg). Model: still the vanilla "?" placeholder.
+            // Icon: our own art (art/item-icon.svg). Model: built in code (CorruptionModel.cs).
 #pragma warning disable CS0618 // direct sprite/prefab fields are deprecated but still supported for mods
             ItemDef.pickupIconSprite = Assets.LoadSprite("item-icon.png");
-            ItemDef.pickupModelPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mystery/PickupMystery.prefab").WaitForCompletion();
+            ItemDef.pickupModelPrefab = CorruptionModel.Create();
 #pragma warning restore CS0618
 
             ItemAPI.Add(new CustomItem(ItemDef, new ItemDisplayRuleDict(null)));
@@ -124,12 +130,13 @@ namespace ShardOfCorruption.Items
             string pct(float f) => (f * 100f).ToString("0.#") + "%";
 
             LanguageAPI.Add("CORRUPTIONSHARD_NAME", "Shard of Corruption");
-            LanguageAPI.Add("CORRUPTIONSHARD_PICKUP", "Chance on hit to Corrupt enemies. Corruption spreads to nearby enemies.");
+            LanguageAPI.Add("CORRUPTIONSHARD_PICKUP", "Chance on hit to Corrupt enemies. Corruption spreads to nearby enemies and drags them together.");
             LanguageAPI.Add("CORRUPTIONSHARD_DESC",
                 $"<style=cIsDamage>{ProcChance.Value:0.#}%</style> <style=cStack>(+{ProcChancePerStack.Value:0.#}% per stack)</style> chance on hit to " +
                 $"<style=cIsVoid>Corrupt</style> enemies for <style=cIsDamage>{pct(TotalDamage.Value)}</style> TOTAL damage over {Duration.Value:0.#}s. " +
                 $"Each Corruption tick also strikes enemies within <style=cIsDamage>{SpreadRadius.Value:0.#}m</style> " +
-                $"<style=cStack>(+{SpreadRadiusPerStack.Value:0.#}m per stack)</style>.");
+                $"<style=cStack>(+{SpreadRadiusPerStack.Value:0.#}m per stack)</style>" +
+                (PullSpeed.Value > 0f ? " and <style=cIsUtility>slowly drags them toward the corrupted enemy</style>." : "."));
             LanguageAPI.Add("CORRUPTIONSHARD_LORE", "It hums when held, and the hum is never quite the same twice.");
         }
 
@@ -211,8 +218,33 @@ namespace ShardOfCorruption.Items
                     damageColorIndex = DamageColorIndex.Void,
                     damageType = DamageType.DoT,
                 });
+
+                if (health.alive) PullToward(health, victim.corePosition);
             }
             SpreadTargets.Clear();
+        }
+
+        /// <summary>
+        /// Gently drags an enemy toward a corrupted enemy. The force is scaled by the target's mass so
+        /// light and heavy enemies drift at a similar, slow speed; bosses get a reduced pull.
+        /// </summary>
+        private static void PullToward(HealthComponent target, Vector3 destination)
+        {
+            if (PullSpeed.Value <= 0f) return;
+            var body = target.body;
+            if (body == null) return;
+
+            Vector3 toCenter = destination - body.corePosition;
+            toCenter.y *= 0.5f; // mostly horizontal, so ground enemies slide rather than hop
+            float distance = toCenter.magnitude;
+            if (distance < PullMinDistance.Value) return;
+
+            float mass = body.characterMotor ? body.characterMotor.mass
+                       : body.rigidbody ? body.rigidbody.mass
+                       : 1f;
+            float speed = PullSpeed.Value * (body.isChampion || body.isBoss ? BossPullMultiplier.Value : 1f);
+
+            target.TakeDamageForce(toCenter / distance * speed * mass, true, false);
         }
     }
 }

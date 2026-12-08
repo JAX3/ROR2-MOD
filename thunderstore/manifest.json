@@ -2,7 +2,7 @@
   "name": "ShardOfCorruption",
   "version_number": "0.1.0",
   "website_url": "https://github.com/JAX3/ROR2-MOD",
-  "description": "Adds the Shard of Corruption: an uncommon item that inflicts Corruption, a damage-over-time effect that spreads to nearby enemies.",
+  "description": "Adds the Shard of Corruption: an uncommon item that inflicts Corruption, a damage-over-time effect that spreads to nearby enemies and drags them together.",
   "dependencies": [
     "bbepis-BepInExPack-5.4.2122",
     "RiskofThunder-R2API_ContentManagement-1.1.0",

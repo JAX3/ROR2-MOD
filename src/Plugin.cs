@@ -4,8 +4,18 @@ using ShardOfCorruption.Items;
 using R2API;
 using R2API.ContentManagement;
 using RoR2;
+using System.Security;
+using System.Security.Permissions;
 using UnityEngine;
 using UnityEngine.Networking;
+
+// The game reference assemblies are publicized (private members made public at compile time).
+// These two attributes let the mod actually touch those members at runtime; without them the game
+// throws FieldAccessException (e.g. on ItemDef._itemTierDef).
+[module: UnverifiableCode]
+#pragma warning disable CS0618 // SecurityAction.RequestMinimum is obsolete but still required by Unity's Mono
+[assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
+#pragma warning restore CS0618
 
 namespace ShardOfCorruption
 {
